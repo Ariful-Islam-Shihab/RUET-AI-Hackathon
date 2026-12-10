@@ -94,8 +94,8 @@ def _resolve_fallback():
     return "", "", "", ""
 
 
-BUDGET_S = float(os.environ.get("COMPILE_BUDGET_S", "6.5"))
-CHUNK_SIZE = int(os.environ.get("COMPILE_CHUNK_SIZE", "5"))
+BUDGET_S = float(os.environ.get("COMPILE_BUDGET_S", "6.8"))
+CHUNK_SIZE = int(os.environ.get("COMPILE_CHUNK_SIZE", "12"))
 
 EVENT_FIELD_DOC = """event.type (event type keyword), event.amount (whole Taka), event.account_id (customer's own account),
 event.customer.id, event.customer.segment (STUDENT, SALARIED, BUSINESS, ELDERLY, EXPAT_FAMILY, GENERAL),
@@ -461,7 +461,7 @@ async def _call_llm(user, timeout):
     now = time.monotonic()
     candidates.sort(key=lambda c: (1 if _COOLDOWN.get(c[0] + ":" + c[2], 0.0) > now else 0))
 
-    hedge_delay = 2.5
+    hedge_delay = 3.8
     active = {}   # task -> (prov, model)
     next_idx = 0
     last_err = None
