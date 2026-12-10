@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: night-watch
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --log-level warning
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: gemini-3-flash-preview
+      - key: FALLBACK_LLM_PROVIDER
+        sync: false
+      - key: FALLBACK_LLM_API_KEY
+        sync: false
