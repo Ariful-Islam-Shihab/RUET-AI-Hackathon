@@ -1,5 +1,4 @@
-# Night Watch — Real-Time Fraud Rule Engine (RUET CSE Fest 2K27 AI Hackathon)
-
+# Night Watch — Real-Time Fraud Rule Engine (RUET CSE Fest 2K27 AI Hackathon))
 Real-time HTTP rule engine implementing the Byte City Bank **Night Watch** specification (`GET /health`, `POST /decide`).
 
 ## Architecture
